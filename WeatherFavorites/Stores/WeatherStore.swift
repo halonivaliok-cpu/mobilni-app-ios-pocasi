@@ -32,6 +32,9 @@ final class WeatherStore {
     /// Počasí pro jednotlivá města; klíčem je `FavoriteCity.key`.
     var weatherStates: [String: LoadState<CurrentWeather>] = [:]
 
+    /// Předpověď na 7 dní pro jednotlivá města; klíč je stejný.
+    var forecastStates: [String: LoadState<[ForecastDay]>] = [:]
+
     init(service: WeatherServicing) {
         self.service = service
     }
@@ -88,7 +91,32 @@ final class WeatherStore {
     @MainActor
     func refreshAll(_ cities: [FavoriteCity]) async {
         for city in cities {
+            // Starou předpověď zahodíme; načte se znovu při otevření detailu.
+            forecastStates[city.key] = nil
             await loadWeather(for: city, force: true)
+        }
+    }
+
+    // MARK: - Předpověď
+
+    /// Funguje stejně jako `loadWeather`, jen pro předpověď na 7 dní.
+    @MainActor
+    func loadForecast(for city: FavoriteCity, force: Bool = false) async {
+        let key = city.key
+        if !force, let current = forecastStates[key], current.isLoaded || current.isLoading {
+            return
+        }
+
+        forecastStates[key] = .loading
+        do {
+            let days = try await service.dailyForecast(latitude: city.latitude, longitude: city.longitude)
+            forecastStates[key] = .loaded(days)
+        } catch {
+            if Self.isCancellation(error) {
+                forecastStates[key] = nil
+                return
+            }
+            forecastStates[key] = .failed(Self.message(for: error))
         }
     }
 

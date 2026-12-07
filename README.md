@@ -1,7 +1,7 @@
 # Počasí s oblíbenými městy (AP9PT)
 
 iOS aplikace v SwiftUI. Vyhledá město (Open-Meteo API, bez klíče), ukáže aktuální počasí
-a uloží oblíbená města do SwiftData, takže přežijí restart aplikace.
+a předpověď na 7 dní a uloží oblíbená města do SwiftData, takže přežijí restart aplikace.
 
 ## Spuštění na Macu (Xcode 16+)
 
@@ -24,12 +24,12 @@ Pokud `.xcodeproj` chybí: `brew install xcodegen && xcodegen generate`.
 | `Services/WeatherService.swift` | volání API (`async/await`, `throws`) |
 | `Services/MockWeatherService.swift` | falešná služba pro testy |
 | `Stores/WeatherStore.swift` | `@Observable` sdílený stav |
-| `Views/…` | obrazovky: seznam, hledání, detail, karta počasí |
+| `Views/…` | obrazovky: seznam, hledání, detail, karta počasí, předpověď |
 
 ## Automatické testy
 
 - `WeatherFavoritesTests`: dekódování JSONu, převod kódu počasí, `WeatherStore`, SwiftData (včetně "restartu").
-- `WeatherFavoritesUITests`: přidání města, restart aplikace, smazání, detail, chyba bez internetu.
+- `WeatherFavoritesUITests`: přidání města, restart aplikace, smazání, detail s předpovědí, chyba bez internetu.
 
 ## Bez Macu
 

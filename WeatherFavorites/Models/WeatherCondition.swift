@@ -67,3 +67,9 @@ extension CurrentWeather {
         WeatherCondition(code: weatherCode)
     }
 }
+
+extension ForecastDay {
+    var condition: WeatherCondition {
+        WeatherCondition(code: weatherCode)
+    }
+}

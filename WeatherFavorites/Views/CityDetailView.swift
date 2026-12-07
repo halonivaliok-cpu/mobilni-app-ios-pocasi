@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Detail města: velká karta s aktuálním počasím.
+/// Detail města: velká karta s aktuálním počasím a předpověď na 7 dní.
 struct CityDetailView: View {
     let city: FavoriteCity
     @Environment(WeatherStore.self) private var store
@@ -11,6 +11,7 @@ struct CityDetailView: View {
                 Text(city.country)
                     .foregroundStyle(.secondary)
                 content
+                forecast
             }
             .padding()
         }
@@ -18,6 +19,28 @@ struct CityDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task {
             await store.loadWeather(for: city)
+            await store.loadForecast(for: city)
+        }
+    }
+
+    @ViewBuilder
+    private var forecast: some View {
+        switch store.forecastStates[city.key] ?? .idle {
+        case .idle, .loading:
+            ProgressView("Načítám předpověď…")
+        case .loaded(let days):
+            ForecastList(days: days)
+        case .failed(let message):
+            VStack(spacing: 12) {
+                Text(message)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+                Button("Načíst předpověď znovu") {
+                    Task {
+                        await store.loadForecast(for: city, force: true)
+                    }
+                }
+            }
         }
     }
 

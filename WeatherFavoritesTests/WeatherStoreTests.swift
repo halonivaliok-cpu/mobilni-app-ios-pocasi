@@ -59,4 +59,27 @@ final class WeatherStoreTests: XCTestCase {
             return XCTFail("Načtení mělo skončit chybou")
         }
     }
+
+    func testLoadForecastGivesSevenDays() async {
+        let store = WeatherStore(service: MockWeatherService())
+        let city = FavoriteCity(name: "Zlín", country: "Česko", latitude: 49.2265, longitude: 17.6706)
+
+        await store.loadForecast(for: city)
+
+        guard case .loaded(let days)? = store.forecastStates[city.key] else {
+            return XCTFail("Předpověď měla být načtená")
+        }
+        XCTAssertEqual(days.count, 7)
+    }
+
+    func testLoadForecastFailureGivesFailedState() async {
+        let store = WeatherStore(service: MockWeatherService(shouldFail: true))
+        let city = FavoriteCity(name: "Zlín", country: "Česko", latitude: 49.2265, longitude: 17.6706)
+
+        await store.loadForecast(for: city)
+
+        guard case .failed? = store.forecastStates[city.key] else {
+            return XCTFail("Načtení mělo skončit chybou")
+        }
+    }
 }

@@ -5,6 +5,7 @@ import Foundation
 protocol WeatherServicing {
     func searchCities(name: String) async throws -> [GeocodingResult]
     func currentWeather(latitude: Double, longitude: Double) async throws -> CurrentWeather
+    func dailyForecast(latitude: Double, longitude: Double) async throws -> [ForecastDay]
 }
 
 /// Chyby, které služba umí vyhodit (`throws`).
@@ -49,6 +50,19 @@ struct WeatherService: WeatherServicing {
         return try Self.decodeWeather(from: data)
     }
 
+    func dailyForecast(latitude: Double, longitude: Double) async throws -> [ForecastDay] {
+        var components = URLComponents(string: "https://api.open-meteo.com/v1/forecast")
+        components?.queryItems = [
+            URLQueryItem(name: "latitude", value: String(latitude)),
+            URLQueryItem(name: "longitude", value: String(longitude)),
+            URLQueryItem(name: "daily", value: "weather_code,temperature_2m_max,temperature_2m_min"),
+            URLQueryItem(name: "timezone", value: "auto"),
+            URLQueryItem(name: "forecast_days", value: "7")
+        ]
+        let data = try await fetch(components?.url)
+        return try Self.decodeForecast(from: data)
+    }
+
     /// Stáhne data z adresy. `await` = počká na odpověď, aniž by zablokovalo aplikaci.
     private func fetch(_ url: URL?) async throws -> Data {
         guard let url else { throw WeatherError.invalidURL }
@@ -68,5 +82,10 @@ struct WeatherService: WeatherServicing {
     /// JSON -> aktuální počasí.
     static func decodeWeather(from data: Data) throws -> CurrentWeather {
         try JSONDecoder().decode(WeatherResponse.self, from: data).current
+    }
+
+    /// JSON -> předpověď po dnech.
+    static func decodeForecast(from data: Data) throws -> [ForecastDay] {
+        try JSONDecoder().decode(ForecastResponse.self, from: data).daily.days
     }
 }

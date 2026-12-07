@@ -105,7 +105,7 @@ final class WeatherFavoritesUITests: XCTestCase {
         attachScreenshot("4-po-restartu-mesto-neni")
     }
 
-    /// Klepnutí na město otevře detail s teplotou.
+    /// Klepnutí na město otevře detail s teplotou a předpovědí.
     func testOpenDetailShowsTemperature() {
         let app = makeApp(reset: true)
         app.launch()
@@ -118,6 +118,10 @@ final class WeatherFavoritesUITests: XCTestCase {
         XCTAssertTrue(
             element(app, "temperatureLabel").waitForExistence(timeout: 5),
             "Detail se neotevřel nebo chybí teplota. Obrazovka:\n\(app.debugDescription)"
+        )
+        XCTAssertTrue(
+            element(app, "forecastTitle").waitForExistence(timeout: 5),
+            "V detailu chybí předpověď na 7 dní."
         )
         attachScreenshot("5-detail-mesta")
     }

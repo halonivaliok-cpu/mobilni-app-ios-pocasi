@@ -27,6 +27,8 @@ struct WeatherCard: View {
         }
         .padding()
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+        // compositingGroup: stín dostane karta jako celek, ne každý text zvlášť.
+        .compositingGroup()
         .shadow(radius: 4)
     }
 }

@@ -22,4 +22,16 @@ struct MockWeatherService: WeatherServicing {
         if shouldFail { throw URLError(.notConnectedToInternet) }
         return CurrentWeather(temperature: 12.5, weatherCode: 3, windSpeed: 10)
     }
+
+    func dailyForecast(latitude: Double, longitude: Double) async throws -> [ForecastDay] {
+        if shouldFail { throw URLError(.notConnectedToInternet) }
+        return (7...13).map { day in
+            ForecastDay(
+                date: String(format: "2026-12-%02d", day),
+                weatherCode: day.isMultiple(of: 2) ? 61 : 3,
+                maxTemperature: Double(day - 5),
+                minTemperature: Double(day - 12)
+            )
+        }
+    }
 }

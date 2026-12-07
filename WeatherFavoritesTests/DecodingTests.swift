@@ -57,6 +57,30 @@ final class DecodingTests: XCTestCase {
         XCTAssertTrue(cities.isEmpty)
     }
 
+    func testDecodesForecastIntoDays() throws {
+        let json = """
+        {
+          "daily": {
+            "time": ["2026-12-07", "2026-12-08"],
+            "weather_code": [3, 71],
+            "temperature_2m_max": [1.5, -0.8],
+            "temperature_2m_min": [-2.0, -3.4]
+          }
+        }
+        """
+        let days = try WeatherService.decodeForecast(from: Data(json.utf8))
+
+        XCTAssertEqual(days.count, 2)
+        XCTAssertEqual(days.last?.date, "2026-12-08")
+        XCTAssertEqual(days.last?.condition, .snow)
+        XCTAssertEqual(days.last?.minTemperature, -3.4)
+    }
+
+    func testForecastDayTitleIsInCzech() {
+        let day = ForecastDay(date: "2026-12-07", weatherCode: 0, maxTemperature: 1, minTemperature: 0)
+        XCTAssertTrue(day.title.contains("pondělí"), "Datum: \(day.title)")
+    }
+
     func testBrokenJsonThrows() {
         let json = #"{"current": {"temperature_2m": "ahoj"}}"#
         XCTAssertThrowsError(try WeatherService.decodeWeather(from: Data(json.utf8)))
