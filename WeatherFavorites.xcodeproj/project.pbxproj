@@ -16,6 +16,7 @@
 		5EB19A6D7EDA473FE1306E09 /* WeatherStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2875C69D51149F638156071D /* WeatherStore.swift */; };
 		89DB76B0DA3E70E36D3468BB /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34168B7FD700E1F08950BB55 /* AppConfig.swift */; };
 		90C575092ACA7F58906F2EB2 /* WeatherFavoritesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD5F67DE8DC26721C4F4F88 /* WeatherFavoritesUITests.swift */; };
+		B26A2CE7FC1725A2A9FFE605 /* ForecastList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502C5FA89D322637973000D1 /* ForecastList.swift */; };
 		D412586E1F3E6D53A3D26FC0 /* FavoriteCity.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6A278466F61132C2D5A7DE0 /* FavoriteCity.swift */; };
 		D547DA27B31A802B5F2B1CD4 /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA64B752603AC214BB1827FF /* WeatherService.swift */; };
 		D6EC2B5FA0D6E94A95D08CB7 /* CityDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E1DBC626E38BEBED2548A7E /* CityDetailView.swift */; };
@@ -52,6 +53,7 @@
 		34168B7FD700E1F08950BB55 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		4B973B99FD54ED6723D168CE /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
 		4E1DBC626E38BEBED2548A7E /* CityDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityDetailView.swift; sourceTree = "<group>"; };
+		502C5FA89D322637973000D1 /* ForecastList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastList.swift; sourceTree = "<group>"; };
 		52713DCD3D54FB34AACBE1AA /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		5EE283E1E2EF9B2E7DDAC66F /* WeatherFavoritesUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WeatherFavoritesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		6BC4A2AF1E9BA1F76ACD9121 /* CitySearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CitySearchView.swift; sourceTree = "<group>"; };
@@ -117,6 +119,7 @@
 				2D18709F7923CF1260A2A21D /* CityRow.swift */,
 				6BC4A2AF1E9BA1F76ACD9121 /* CitySearchView.swift */,
 				4B973B99FD54ED6723D168CE /* FavoritesView.swift */,
+				502C5FA89D322637973000D1 /* ForecastList.swift */,
 				6F69207CFE14E939C70651B7 /* WeatherCard.swift */,
 			);
 			path = Views;
@@ -281,6 +284,7 @@
 				E8CF6D3FF3FCF0A60FDDC89F /* CitySearchView.swift in Sources */,
 				D412586E1F3E6D53A3D26FC0 /* FavoriteCity.swift in Sources */,
 				FDE3522E7219DF9BBE3553B5 /* FavoritesView.swift in Sources */,
+				B26A2CE7FC1725A2A9FFE605 /* ForecastList.swift in Sources */,
 				0E9B120FF6FF00ECBAB118E0 /* MockWeatherService.swift in Sources */,
 				E946C2C5D5AA80813FB65265 /* WeatherCard.swift in Sources */,
 				52FF6AE83110312F44412DE9 /* WeatherCondition.swift in Sources */,
