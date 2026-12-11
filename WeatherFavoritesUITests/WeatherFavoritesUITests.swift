@@ -1,17 +1,9 @@
 import XCTest
 
-/// UI testy: skript, který aplikaci sám "proklikává".
-/// Aplikace se spouští s argumenty:
-///   -uitesting       použij falešnou službu místo internetu
-///   -resetData       začni s prázdným seznamem
-///   -simulateOffline falešná služba hlásí, že není internet
 final class WeatherFavoritesUITests: XCTestCase {
-
     override func setUpWithError() throws {
         continueAfterFailure = false
     }
-
-    // MARK: - Pomocné funkce
 
     private func makeApp(reset: Bool, offline: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
@@ -22,7 +14,6 @@ final class WeatherFavoritesUITests: XCTestCase {
         return app
     }
 
-    /// Najde prvek podle accessibilityIdentifier bez ohledu na jeho typ.
     private func element(_ app: XCUIApplication, _ identifier: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
@@ -59,14 +50,9 @@ final class WeatherFavoritesUITests: XCTestCase {
         let result = element(app, "result-1")
         XCTAssertTrue(result.waitForExistence(timeout: 5))
         result.tap()
-        // Počkáme, až se okno hledání úplně zavře, jinak by další klepnutí zasáhlo mizící okno.
         waitUntilGone(app.textFields["searchField"])
     }
 
-    // MARK: - Testy
-
-    /// Přidám město, aplikaci úplně ukončím a spustím - město tam je.
-    /// Smažu město, aplikaci úplně ukončím a spustím - město tam není.
     func testFavoriteAndDeleteSurviveRestart() {
         let app = makeApp(reset: true)
         app.launch()
@@ -77,7 +63,6 @@ final class WeatherFavoritesUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Zlín"].waitForExistence(timeout: 5))
         attachScreenshot("2-po-pridani")
 
-        // Úplné ukončení aplikace a nové spuštění (bez -resetData).
         app.terminate()
         let relaunched = makeApp(reset: false)
         relaunched.launch()
@@ -87,7 +72,6 @@ final class WeatherFavoritesUITests: XCTestCase {
         )
         attachScreenshot("3-po-restartu-mesto-je")
 
-        // Smazání přejetím doleva.
         relaunched.cells.firstMatch.swipeLeft()
         let deleteButton = relaunched.buttons["Smazat"]
         if deleteButton.waitForExistence(timeout: 2) {
@@ -105,7 +89,6 @@ final class WeatherFavoritesUITests: XCTestCase {
         attachScreenshot("4-po-restartu-mesto-neni")
     }
 
-    /// Klepnutí na město otevře detail s teplotou a předpovědí.
     func testOpenDetailShowsTemperature() {
         let app = makeApp(reset: true)
         app.launch()
@@ -126,7 +109,6 @@ final class WeatherFavoritesUITests: XCTestCase {
         attachScreenshot("5-detail-mesta")
     }
 
-    /// Bez internetu aplikace nespadne a ukáže chybu.
     func testOfflineShowsError() {
         let app = makeApp(reset: true, offline: true)
         app.launch()

@@ -1,7 +1,6 @@
 import SwiftUI
 import SwiftData
 
-/// Okno pro vyhledání města a přidání do oblíbených.
 struct CitySearchView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -9,14 +8,12 @@ struct CitySearchView: View {
 
     @Query private var favorites: [FavoriteCity]
 
-    // Text v poli patří jen téhle obrazovce, proto @State.
     @State private var query = ""
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    // $query = pole může text číst i měnit (binding).
                     TextField("Název města", text: $query)
                         .textInputAutocapitalization(.words)
                         .autocorrectionDisabled()
@@ -90,7 +87,6 @@ struct CitySearchView: View {
                         .foregroundStyle(.green)
                 }
             }
-            // Bez tohoto by tlačítko reagovalo jen na text; průhledná mezera (Spacer) by klepnutí nezachytila.
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -116,7 +112,6 @@ struct CitySearchView: View {
             longitude: result.longitude
         )
         modelContext.insert(city)
-        // Uložíme hned, aby město přežilo i okamžité ukončení aplikace.
         try? modelContext.save()
         dismiss()
     }

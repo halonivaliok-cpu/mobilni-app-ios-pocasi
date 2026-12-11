@@ -2,10 +2,8 @@ import XCTest
 import SwiftData
 @testable import WeatherFavorites
 
-/// Zkouší SwiftData: vložení, smazání a hlavně přežití "restartu" (nový kontejner nad stejným souborem).
 @MainActor
 final class PersistenceTests: XCTestCase {
-
     private func makeCity() -> FavoriteCity {
         FavoriteCity(name: "Zlín", country: "Česko", latitude: 49.2265, longitude: 17.6706)
     }
@@ -31,7 +29,6 @@ final class PersistenceTests: XCTestCase {
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(UUID().uuidString).store")
 
-        // "První spuštění aplikace": uložíme město a kontejner zahodíme.
         do {
             let container = try ModelContainer(
                 for: FavoriteCity.self,
@@ -41,7 +38,6 @@ final class PersistenceTests: XCTestCase {
             try container.mainContext.save()
         }
 
-        // "Druhé spuštění": nový kontejner nad stejným souborem musí město najít.
         let reopened = try ModelContainer(
             for: FavoriteCity.self,
             configurations: ModelConfiguration(url: url)

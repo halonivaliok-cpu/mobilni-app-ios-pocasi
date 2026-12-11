@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 
-/// Stav načítání dat. Obrazovka podle něj ukáže kolečko, data nebo chybu.
 enum LoadState<Value> {
     case idle
     case loading
@@ -19,27 +18,19 @@ enum LoadState<Value> {
     }
 }
 
-/// Sdílený stav aplikace. Je `@Observable`, takže když se některá vlastnost změní,
-/// SwiftUI samo překreslí všechny obrazovky, které ji čtou.
-/// Sdílí ho víc obrazovek (seznam, hledání, detail), proto není `@State` v jednom view.
 @Observable
 final class WeatherStore {
     private let service: WeatherServicing
 
-    /// Výsledek posledního hledání města.
     var searchState: LoadState<[GeocodingResult]> = .idle
 
-    /// Počasí pro jednotlivá města; klíčem je `FavoriteCity.key`.
     var weatherStates: [String: LoadState<CurrentWeather>] = [:]
 
-    /// Předpověď na 7 dní pro jednotlivá města; klíč je stejný.
     var forecastStates: [String: LoadState<[ForecastDay]>] = [:]
 
     init(service: WeatherServicing) {
         self.service = service
     }
-
-    // MARK: - Hledání města
 
     @MainActor
     func search(_ query: String) async {
@@ -62,10 +53,6 @@ final class WeatherStore {
         }
     }
 
-    // MARK: - Počasí
-
-    /// Načte počasí pro město. Když už je načtené (nebo se právě načítá), nic nedělá,
-    /// pokud není `force == true`.
     @MainActor
     func loadWeather(for city: FavoriteCity, force: Bool = false) async {
         let key = city.key
@@ -79,7 +66,6 @@ final class WeatherStore {
             weatherStates[key] = .loaded(weather)
         } catch {
             if Self.isCancellation(error) {
-                // Úloha byla zrušena (např. řádek zmizel z obrazovky) - není to chyba.
                 weatherStates[key] = nil
                 return
             }
@@ -87,19 +73,14 @@ final class WeatherStore {
         }
     }
 
-    /// Znovu načte počasí všech měst (tažení seznamu dolů).
     @MainActor
     func refreshAll(_ cities: [FavoriteCity]) async {
         for city in cities {
-            // Starou předpověď zahodíme; načte se znovu při otevření detailu.
             forecastStates[city.key] = nil
             await loadWeather(for: city, force: true)
         }
     }
 
-    // MARK: - Předpověď
-
-    /// Funguje stejně jako `loadWeather`, jen pro předpověď na 7 dní.
     @MainActor
     func loadForecast(for city: FavoriteCity, force: Bool = false) async {
         let key = city.key
@@ -120,13 +101,10 @@ final class WeatherStore {
         }
     }
 
-    // MARK: - Pomocné funkce
-
     static func isCancellation(_ error: Error) -> Bool {
         error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
-    /// Srozumitelná zpráva pro uživatele.
     static func message(for error: Error) -> String {
         if error is URLError {
             return "Zkontroluj připojení k internetu."

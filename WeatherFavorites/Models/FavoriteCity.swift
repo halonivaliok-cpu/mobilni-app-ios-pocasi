@@ -1,7 +1,6 @@
 import Foundation
 import SwiftData
 
-/// Oblíbené město. Díky `@Model` ho SwiftData umí uložit do databáze na disku.
 @Model
 final class FavoriteCity {
     var name: String
@@ -18,8 +17,6 @@ final class FavoriteCity {
         self.addedAt = addedAt
     }
 
-    /// Klíč do slovníku s počasím. Souřadnice jednoznačně určují místo.
-    /// (Vypočtená vlastnost se do databáze neukládá.)
     var key: String {
         "\(latitude),\(longitude)"
     }

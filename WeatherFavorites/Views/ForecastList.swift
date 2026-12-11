@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Karta s předpovědí na 7 dní: pro každý den datum, ikona a nejvyšší / nejnižší teplota.
 struct ForecastList: View {
     let days: [ForecastDay]
 
@@ -10,7 +9,6 @@ struct ForecastList: View {
                 .font(.headline)
                 .accessibilityIdentifier("forecastTitle")
 
-            // ForEach vytvoří jeden řádek pro každý den.
             ForEach(days) { day in
                 HStack {
                     Text(day.title)
@@ -25,7 +23,6 @@ struct ForecastList: View {
         }
         .padding()
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
-        // compositingGroup: stín dostane karta jako celek, ne každý text zvlášť.
         .compositingGroup()
         .shadow(radius: 4)
     }

@@ -1,9 +1,7 @@
 import XCTest
 @testable import WeatherFavorites
 
-/// Zkouší, že se JSON z API správně převede na naše struktury (Codable).
 final class DecodingTests: XCTestCase {
-
     func testDecodesCurrentWeather() throws {
         let json = """
         {
@@ -50,7 +48,6 @@ final class DecodingTests: XCTestCase {
     }
 
     func testNoResultsKeyGivesEmptyArray() throws {
-        // Když API nic nenajde, klíč "results" v odpovědi vůbec není.
         let json = #"{"generationtime_ms": 0.5}"#
         let cities = try WeatherService.decodeCities(from: Data(json.utf8))
 

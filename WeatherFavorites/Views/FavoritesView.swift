@@ -1,12 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// Hlavní obrazovka: seznam oblíbených měst.
 struct FavoritesView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(WeatherStore.self) private var store
 
-    // @Query načte města z databáze a sám se aktualizuje, když se data změní.
     @Query(sort: \FavoriteCity.addedAt) private var cities: [FavoriteCity]
 
     @State private var showingSearch = false
@@ -41,7 +39,6 @@ struct FavoritesView: View {
                 }
             }
             .navigationTitle("Počasí")
-            // Odkaz NavigationLink(value:) potřebuje k otevření detailu tohle:
             .navigationDestination(for: FavoriteCity.self) { city in
                 CityDetailView(city: city)
             }
@@ -67,11 +64,9 @@ struct FavoritesView: View {
 
     private func delete(_ city: FavoriteCity) {
         modelContext.delete(city)
-        // Uložíme hned, aby smazání přežilo i okamžité ukončení aplikace.
         try? modelContext.save()
     }
 
-    /// Jen pro UI testy (argument -resetData): začni s prázdným seznamem.
     private func resetDataIfNeeded() {
         guard AppConfig.shouldResetData else { return }
         try? modelContext.delete(model: FavoriteCity.self)

@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Jeden řádek seznamu: název města a jeho aktuální teplota.
 struct CityRow: View {
     let city: FavoriteCity
     @Environment(WeatherStore.self) private var store
@@ -17,7 +16,6 @@ struct CityRow: View {
             Spacer()
             temperature
         }
-        // Při zobrazení řádku se spustí načtení počasí.
         .task {
             await store.loadWeather(for: city)
         }

@@ -1,8 +1,5 @@
 import SwiftUI
 
-/// Karta s počasím. Pořadí modifikátorů je důležité:
-/// nejdřív `.padding()`, potom `.background(...)` (aby barva zasáhla i odsazení)
-/// a až nakonec `.shadow(...)` (aby stín dostala celá karta).
 struct WeatherCard: View {
     let weather: CurrentWeather
 
@@ -27,7 +24,6 @@ struct WeatherCard: View {
         }
         .padding()
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
-        // compositingGroup: stín dostane karta jako celek, ne každý text zvlášť.
         .compositingGroup()
         .shadow(radius: 4)
     }

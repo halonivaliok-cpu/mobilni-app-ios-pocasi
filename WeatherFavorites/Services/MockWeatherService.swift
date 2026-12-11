@@ -1,6 +1,5 @@
 import Foundation
 
-/// Falešná služba bez internetu. Používá se v testech a v náhledech (#Preview).
 struct MockWeatherService: WeatherServicing {
     var shouldFail = false
 

@@ -1,9 +1,7 @@
 import XCTest
 @testable import WeatherFavorites
 
-/// Zkouší převod číselného kódu počasí na `enum`.
 final class WeatherConditionTests: XCTestCase {
-
     func testKnownCodes() {
         XCTAssertEqual(WeatherCondition(code: 0), .clear)
         XCTAssertEqual(WeatherCondition(code: 2), .cloudy)

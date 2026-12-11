@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Detail města: velká karta s aktuálním počasím a předpověď na 7 dní.
 struct CityDetailView: View {
     let city: FavoriteCity
     @Environment(WeatherStore.self) private var store

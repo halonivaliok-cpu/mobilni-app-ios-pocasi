@@ -37,7 +37,6 @@ jobs:
           ")
           echo "Vybrany simulator: $UDID"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          # Simulator nabootujeme predem, prvni spusteni aplikace na studenem simulatoru byva nestabilni.
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
 
@@ -115,7 +114,6 @@ jobs:
           git config user.name "halonivaliok-cpu"
           git config user.email "halonivaliok-cpu@users.noreply.github.com"
           git add -f WeatherFavorites.xcodeproj
-          # Screenshoty z UI testu se ulozi jen jednou (aby se kazdym behem nevytvarel novy commit).
           if [ ! -d docs/screenshots ] && [ -d screenshots ]; then
             mkdir -p docs/screenshots
             python3 - <<'PY'

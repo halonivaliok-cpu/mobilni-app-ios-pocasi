@@ -1,7 +1,5 @@
 import Foundation
 
-/// Druh počasí. API vrací číselný kód (WMO), my ho převedeme na `enum`,
-/// ze kterého jde získat český popis a ikonu.
 enum WeatherCondition {
     case clear
     case cloudy
@@ -33,7 +31,6 @@ enum WeatherCondition {
         }
     }
 
-    /// Český popis. `switch` nad `enum` musí pokrýt všechny případy, jinak se projekt nepřeloží.
     var title: String {
         switch self {
         case .clear: return "Jasno"
@@ -47,7 +44,6 @@ enum WeatherCondition {
         }
     }
 
-    /// Název ikony ze sady SF Symbols (je součástí iOS, nemusí se přidávat do Assets).
     var symbolName: String {
         switch self {
         case .clear: return "sun.max.fill"

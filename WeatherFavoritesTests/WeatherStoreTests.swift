@@ -1,10 +1,8 @@
 import XCTest
 @testable import WeatherFavorites
 
-/// Zkouší `WeatherStore` s falešnou službou (bez internetu).
 @MainActor
 final class WeatherStoreTests: XCTestCase {
-
     func testSearchLoadsResults() async {
         let store = WeatherStore(service: MockWeatherService())
 
